@@ -24,6 +24,30 @@
           "value": "该等式确定了整个无限等差数列 $20n+16$ 上各项对应的最小素因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifier includes n=0, corresponding to sequence index m=16. The last conjunct allows q=101 with equality and covers every q smaller than 101 under its two antecedents.",
+        "correspondence": {
+          "conclusion": "For every n, 101 is prime and divides the defining integer, and every prime divisor of that integer is at least 101. The conjunction expresses the equality of its least prime divisor with 101.",
+          "correspondence": "Use the affine index in both copies of the integer expression. Attainment follows from candidate primality and divisibility, and the final inequality gives minimality. Each property follows in turn from the stated least-prime-divisor equality.",
+          "definitions": "OEIS NAME defines a(m) as the smallest prime factor of (2^(2^m)+1)*2^(2^(2^m))-1. The README names that integer G(m), and both Lean divisibility clauses expand it at m=20*n+16.",
+          "hypotheses": "The outer index n is natural, including zero. Exponents are natural and the defining value is integer. The last conjunct considers a natural q under the two antecedents prime q and integer divisibility.",
+          "reviewer": "site-review-yEES_Nr8UBRXx9BZoAMGk1E2Yxt1VlE7AG8-V5qMcnE",
+          "scope": "The target covers Wu's 2026 Conjecture 1 in full. The COMMENTS provides the upper-bound argument from the source. The fixed TrureTuring result addresses the complete equality.",
+          "source_statement": "OEIS A227244 revision #54, FORMULA, Wu's 10 July 2026 Conjecture 1, asks for a(20*n+16)=101 for every n >= 0. The frozen README states that equality with universal natural quantification."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and uses its natural primality, natural-exponent integer powers, integer divisibility, and natural order. The pinned TrureTuring theorem is a separate proof citation.",
+        "domains": "Indices n and m, exponents, and competing primes q are natural numbers. The defining integer and both divisibility operands are in ℤ, while the lower bound on q is in ℕ.",
+        "evidence": {
+          "audit_sha256": "7faff8f3e24103f5b493477b3704d1d3e58c0eaa1e8d696cb521e40aa06ee84a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29683304d39307f11cfc6a7c25c274f344706577e47157071854f31f50343863"
+        },
+        "nonvacuity": "The natural index n=0 is in scope. Every defining integer is at least 11. At each progression index the primality and divisibility conjuncts supply 101 as a candidate attaining the lower bound.",
+        "preparer": "site-publication-5503fe6e82c1c60d0762b0f1ae7feb972a979d14",
+        "reviewer": "site-review-yEES_Nr8UBRXx9BZoAMGk1E2Yxt1VlE7AG8-V5qMcnE",
+        "source_sha256": "a9c1cb698609670a4849470d4cf61adfa09ba799b79d362409c4c8a35b053108",
+        "target_digest": "d29945720a68ffb0f22787b89343ba07f2b145b5e423cced74f49d8f6d4159af"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "5503fe6e82c1c60d0762b0f1ae7feb972a979d14",
         "sha256": "a9c1cb698609670a4849470d4cf61adfa09ba799b79d362409c4c8a35b053108"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d29945720a68ffb0f22787b89343ba07f2b145b5e423cced74f49d8f6d4159af"
     }
   }

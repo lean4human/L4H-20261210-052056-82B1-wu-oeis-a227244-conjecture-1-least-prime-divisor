@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $m$, let $a(m)$ be the least prime divisor of the integer\n\n$$G(m)=\\bigl(2^{2^m}+1\\bigr)\\,2^{2^{2^m}}-1.$$",
+      "id": "sequence-definition",
+      "lean_fragment": "(((2 : ℤ) ^ (2 ^ (20 * n + 16)) + 1) *\n      2 ^ (2 ^ (2 ^ (20 * n + 16))) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $a(20n+16)=101$ for every natural number $n$.",
+      "id": "universal-natural-progression",
+      "lean_fragment": "∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $a(20n+16)=101$ for every natural number $n$.",
+      "id": "candidate-primality",
+      "lean_fragment": "Nat.Prime 101",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $a(20n+16)=101$ for every natural number $n$.",
+      "id": "candidate-integer-divisibility",
+      "lean_fragment": "(101 : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (20 * n + 16)) + 1) *\n      2 ^ (2 ^ (2 ^ (20 * n + 16))) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $a(20n+16)=101$ for every natural number $n$.",
+      "id": "least-prime-divisor",
+      "lean_fragment": "∀ q : ℕ, Nat.Prime q →\n      (q : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (20 * n + 16)) + 1) *\n        2 ^ (2 ^ (2 ^ (20 * n + 16))) - 1) → 101 ≤ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All indices and exponents are natural numbers, and $n=0$ is included. The value $G(m)$ is an integer.",
+      "id": "natural-indices-and-integer-value",
+      "lean_fragment": "(2 : ℤ) ^ (2 ^ (20 * n + 16))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5503fe6e82c1c60d0762b0f1ae7feb972a979d14",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the whole progression in Lean through primality of 101, its divisibility of the defining integer, and a lower bound of 101 for every competing prime divisor.",
+      "credit": "Chai Wah Wu posed Conjecture 1 in the 10 July 2026 FORMULA contribution and gave the upper-bound argument in the dated COMMENTS. TrureTuring supplies the cited Lean theorem for the complete equality.",
+      "motivation": "OEIS A227244 records the least prime divisors of integers built from Fermat numbers. Wu asks for the exact value throughout the infinite progression of indices 20n+16.",
+      "statement": "For each natural number $m$, let $a(m)$ be the least prime divisor of the integer\n\n$$G(m)=\\bigl(2^{2^m}+1\\bigr)\\,2^{2^{2^m}}-1.$$\n\nShow that $a(20n+16)=101$ for every natural number $n$.",
+      "title": "Wu’s OEIS A227244 Conjecture 1 on the least prime divisor"
+    },
+    "zh": {
+      "contribution": "Lean 目标覆盖整个等差数列，分别要求 101 为素数、101 整除所定义的整数，并且该整数的每个素因子至少为 101。",
+      "credit": "Chai Wah Wu 在 2026 年 7 月 10 日的 FORMULA 栏提出猜想 1，并在同日 COMMENTS 栏给出上界论证。完整等式由所引 TrureTuring Lean 定理给出。",
+      "motivation": "OEIS A227244 记录由费马数构造的整数的最小素因子。Wu 提问的是下标为 20n+16 的整个无限等差数列上的确切值。",
+      "statement": "对每个自然数 $m$，令 $a(m)$ 为下列整数的最小素因子。\n\n$$G(m)=\\bigl(2^{2^m}+1\\bigr)\\,2^{2^{2^m}}-1.$$\n\n证明对每个自然数 $n$，都有 $a(20n+16)=101$。",
+      "title": "Wu 的 OEIS A227244 猜想 1：最小素因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052056-82B1-wu-oeis-a227244-conjecture-1-least-prime-divisor",
+  "review_scope": {
+    "boundary_cases": "The quantifier includes n=0, corresponding to sequence index m=16. The last conjunct allows q=101 with equality and covers every q smaller than 101 under its two antecedents.",
+    "correspondence": {
+      "conclusion": "For every n, 101 is prime and divides the defining integer, and every prime divisor of that integer is at least 101. The conjunction expresses the equality of its least prime divisor with 101.",
+      "correspondence": "Use the affine index in both copies of the integer expression. Attainment follows from candidate primality and divisibility, and the final inequality gives minimality. Each property follows in turn from the stated least-prime-divisor equality.",
+      "definitions": "OEIS NAME defines a(m) as the smallest prime factor of (2^(2^m)+1)*2^(2^(2^m))-1. The README names that integer G(m), and both Lean divisibility clauses expand it at m=20*n+16.",
+      "hypotheses": "The outer index n is natural, including zero. Exponents are natural and the defining value is integer. The last conjunct considers a natural q under the two antecedents prime q and integer divisibility.",
+      "reviewer": "site-review-yEES_Nr8UBRXx9BZoAMGk1E2Yxt1VlE7AG8-V5qMcnE",
+      "scope": "The target covers Wu's 2026 Conjecture 1 in full. The COMMENTS provides the upper-bound argument from the source. The fixed TrureTuring result addresses the complete equality.",
+      "source_statement": "OEIS A227244 revision #54, FORMULA, Wu's 10 July 2026 Conjecture 1, asks for a(20*n+16)=101 for every n >= 0. The frozen README states that equality with universal natural quantification."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and uses its natural primality, natural-exponent integer powers, integer divisibility, and natural order. The pinned TrureTuring theorem is a separate proof citation.",
+    "domains": "Indices n and m, exponents, and competing primes q are natural numbers. The defining integer and both divisibility operands are in ℤ, while the lower bound on q is in ℕ.",
+    "nonvacuity": "The natural index n=0 is in scope. Every defining integer is at least 11. At each progression index the primality and divisibility conjuncts supply 101 as a candidate attaining the lower bound.",
+    "preparer": "site-publication-5503fe6e82c1c60d0762b0f1ae7feb972a979d14",
+    "reviewer": "site-review-yEES_Nr8UBRXx9BZoAMGk1E2Yxt1VlE7AG8-V5qMcnE",
+    "source_sha256": "a9c1cb698609670a4849470d4cf61adfa09ba799b79d362409c4c8a35b053108",
+    "target_digest": "d29945720a68ffb0f22787b89343ba07f2b145b5e423cced74f49d8f6d4159af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "Revision #54, FORMULA (%F), the 10 July 2026 contribution by Chai Wah Wu, Conjecture 1. “Conjecture 1: a(20*n+16) = 101 for n >= 0.” The NAME (%N) field defines a(n).",
+    "path": "README.md",
+    "prior_credit": "In the COMMENTS field of A227244, Wu proved the upper bound $a(20n+16)\\le 101$. The cited TrureTuring formalization proves the equality for every natural index $n$.",
+    "revision": "5503fe6e82c1c60d0762b0f1ae7feb972a979d14",
+    "sha256": "a9c1cb698609670a4849470d4cf61adfa09ba799b79d362409c4c8a35b053108"
+  },
+  "source_digest": "a9c1cb698609670a4849470d4cf61adfa09ba799b79d362409c4c8a35b053108",
+  "sources": {
+    "README.md": {
+      "sha256": "a9c1cb698609670a4849470d4cf61adfa09ba799b79d362409c4c8a35b053108"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    Nat.Prime 101 ∧\n    (101 : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (20 * n + 16)) + 1) *\n      2 ^ (2 ^ (2 ^ (20 * n + 16))) - 1) ∧\n    ∀ q : ℕ, Nat.Prime q →\n      (q : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (20 * n + 16)) + 1) *\n        2 ^ (2 ^ (2 ^ (20 * n + 16))) - 1) → 101 ≤ q\n",
+    "state": "preparing",
+    "target_digest": "d29945720a68ffb0f22787b89343ba07f2b145b5e423cced74f49d8f6d4159af"
+  },
+  "target_id": "proposition"
+}

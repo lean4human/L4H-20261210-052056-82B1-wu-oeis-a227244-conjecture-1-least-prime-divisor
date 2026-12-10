@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For m=0 the defining integer is (2+1)*4-1=11. The first index of the conjectured progression is instead m=16, obtained from n=0.",
+      "clause": "sequence-definition",
+      "conclusion": "The same defining integer appears in both divisibility clauses, so a(m) denotes the least prime factor of that particular integer throughout the proposition.",
+      "definitions": "The integer has first factor 2^(2^m)+1 and second factor 2^(2^(2^m)), with one subtracted from the product. The two towers have different heights in Lean and in OEIS NAME.",
+      "dependencies": "The target uses Mathlib's natural exponentiation on integer bases. The definition is expanded at both divisibility tests in the file.",
+      "hypotheses": "Membership of m in the natural numbers supplies natural exponents throughout the tower. The base of each outer power is inferred in the integers.",
+      "nonvacuity": "For each natural m the first factor is at least 3 and the second at least 4. Their product minus one is at least 11, so a least prime divisor exists.",
+      "quantifiers": "The README defines a(m) for each natural m. In the proposition the definition is applied at m = 20*n+16 for each natural n.",
+      "scope_and_credit": "The formula is the definition in the OEIS A227244 NAME field. Wu's 2026 contribution proposes an equality for its values at the indicated progression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first values of the index are 16 for n=0 and 36 for n=1. Both appear as values with a(m)=101 in the source COMMENTS.",
+      "clause": "universal-natural-progression",
+      "conclusion": "The exact equality a(20*n+16)=101 is required at every index in the progression, and the conjunction implementing it lies within the scope of ∀ n.",
+      "definitions": "The progression uses the index substitution m=20*n+16 in each occurrence of the defining integer, with 20 multiplying n and 16 added afterward.",
+      "dependencies": "The index uses multiplication and addition in Nat, which supplies the exponent indices for the Mathlib integer power operations.",
+      "hypotheses": "The source condition n >= 0 is represented by the natural-number domain. Every n in that domain is allowed, including zero.",
+      "nonvacuity": "The natural domain has the witness n=0, and the affine expression is defined for all natural values of n.",
+      "quantifiers": "The single outer quantifier ranges over every natural n. The offset and step evaluate the sequence at m=20*n+16 for precisely those n.",
+      "scope_and_credit": "The universal assertion is Wu's July 2026 Conjecture 1 in the FORMULA field, with progression 20*n+16 and the claimed factor 101.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the same candidate 101 is used. The prime predicate implies a number at least two, so the unit and zero cannot qualify as primes.",
+      "clause": "candidate-primality",
+      "conclusion": "The primality conjunct establishes that 101 belongs to the class of primes among which the comparison in the last conjunct is made.",
+      "definitions": "Nat.Prime 101 states primality of the natural candidate. This is one part of what it means for the candidate to be the least prime divisor.",
+      "dependencies": "The target uses Mathlib's Nat.Prime predicate over the same natural numbers used for all the competing prime divisors.",
+      "hypotheses": "The assertion of primality belongs to the conclusion for each n. The problem assumes each index is natural and asks that the identified factor be prime.",
+      "nonvacuity": "The primality of 101 combines with the second conjunct to provide an actual prime divisor for every n and a candidate attaining the lower bound.",
+      "quantifiers": "For every natural n the same candidate 101 must be prime. The conjunct is bound by the outer quantifier and its truth is independent of n.",
+      "scope_and_credit": "This is the primality component of Wu's equality at the claimed value 101. The fixed TrureTuring declaration includes this component explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the divisibility obligation applies directly to G(16). The source COMMENTS also records a(16)=101.",
+      "clause": "candidate-integer-divisibility",
+      "conclusion": "The candidate 101 divides G(20*n+16) itself, which is the membership condition needed alongside primality to attain the least value.",
+      "definitions": "The symbol ∣ is integer divisibility here. The left operand is 101 cast to the integers and the right operand is the defining integer from OEIS.",
+      "dependencies": "Mathlib supplies integer divisibility and the integer natural-exponent power operations used to build the right operand.",
+      "hypotheses": "There is no additional antecedent on n in this conjunct. The integer calculation uses natural exponents and keeps subtraction in the integers.",
+      "nonvacuity": "Together with primality this conjunct supplies 101 as a member of the set quantified over by the minimum comparison for every n.",
+      "quantifiers": "For every natural n the second conjunct asserts divisibility of G(20*n+16) by the same integer 101.",
+      "scope_and_credit": "Wu's dated COMMENTS gives a divisibility argument for the upper bound 101. The full FORMULA conjecture additionally requires the minimum comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes the prime divisor q=101 with equality. It excludes every smaller prime divisor at n=0 and at every later index.",
+      "clause": "least-prime-divisor",
+      "conclusion": "Every prime divisor q of G(20*n+16) satisfies 101 ≤ q. Along with primality and divisibility of 101, this makes 101 the attained minimum.",
+      "definitions": "The prime predicate is Nat.Prime q, divisibility uses q cast to the integers, and the ordering 101 ≤ q compares natural prime values.",
+      "dependencies": "Mathlib supplies natural order, Nat.Prime and integer divisibility. The TrureTuring theorem packages these same conditions for the separate proof submission.",
+      "hypotheses": "Both antecedents must hold for the comparison. They say q is prime and divides the same G(20*n+16) in the integers.",
+      "nonvacuity": "The earlier conjuncts supply q=101 as an admissible divisor for each n, so the universal comparison has a witness and its lower bound is attained.",
+      "quantifiers": "After each natural n is fixed, the final conjunct ranges over every natural q, then specializes to the q satisfying both primality and divisibility.",
+      "scope_and_credit": "The minimum comparison completes Wu's 2026 equality conjecture. The fixed TrureTuring result states the full equality through the three conjuncts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain permits zero and requires no positive-n guard. For n=0 the exponent index is naturally 16 and the arithmetic of G still takes place in ℤ.",
+      "clause": "natural-indices-and-integer-value",
+      "conclusion": "The target builds an integer from the same natural exponent tower and tests integer divisibility of its value, as required by the frozen assumptions.",
+      "definitions": "The type of the integer base fixes the outer power in ℤ. Lean infers the entire exponent tower to be natural, with the innermost exponent the natural index.",
+      "dependencies": "The Mathlib import provides the integer power with a natural exponent and the integer divisibility relation used by the target.",
+      "hypotheses": "The README lists the domains for the exponents and indices, the inclusion of n=0 and the integer calculation of G. Lean encodes these as types.",
+      "nonvacuity": "The allowed first n is zero and the exponent expressions are total on naturals. The resulting integer is greater than one and has prime divisors.",
+      "quantifiers": "Every parameter n is natural and the sequence index m is 20*n+16. Natural q ranges independently inside the assertion for each n.",
+      "scope_and_credit": "The zero start is supported by the OEIS OFFSET field and by Wu's explicit n >= 0. The manuscript's integer-domain clause reflects the sequence definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29683304d39307f11cfc6a7c25c274f344706577e47157071854f31f50343863",
+  "repository": "lean4human/L4H-20261210-052056-82B1-wu-oeis-a227244-conjecture-1-least-prime-divisor",
+  "reviewer_operation": "site-review-yEES_Nr8UBRXx9BZoAMGk1E2Yxt1VlE7AG8-V5qMcnE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README includes the OEIS NAME formula with both exponent towers, the natural domains and zero index, and the exact equality from Wu's 2026 FORMULA Conjecture 1. The Lean target substitutes 20*n+16 into both copies of the integer, then asserts a prime candidate 101, its divisibility, and a comparison with each prime divisor. This gives an attained minimum for every natural n and accounts for the entire stated conjecture. The dated COMMENTS upper bound and the later formal proof have their own source credits.",
+  "source_digest": "a9c1cb698609670a4849470d4cf61adfa09ba799b79d362409c4c8a35b053108",
+  "target_id": "proposition"
+}
