@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052056-82B1-wu-oeis-a227244-conjecture-1-least-prime-divisor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $m$, let $a(m)$ be the least prime divisor of the integer\n\n$$G(m)=\\bigl(2^{2^m}+1\\bigr)\\,2^{2^{2^m}}-1.$$\n\nShow that $a(20n+16)=101$ for every natural number $n$.",
+          "title": "Wu’s OEIS A227244 Conjecture 1 on the least prime divisor",
+          "value": "The equality determines the least prime divisor throughout the infinite progression $20n+16$."
+        },
+        "zh": {
+          "statement": "对每个自然数 $m$，令 $a(m)$ 为下列整数的最小素因子。\n\n$$G(m)=\\bigl(2^{2^m}+1\\bigr)\\,2^{2^{2^m}}-1.$$\n\n证明对每个自然数 $n$，都有 $a(20n+16)=101$。",
+          "title": "Wu 的 OEIS A227244 猜想 1：最小素因子",
+          "value": "该等式确定了整个无限等差数列 $20n+16$ 上各项对应的最小素因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Revision #54, FORMULA (%F), the 10 July 2026 contribution by Chai Wah Wu, Conjecture 1. “Conjecture 1: a(20*n+16) = 101 for n >= 0.” The NAME (%N) field defines a(n).",
+        "path": "README.md",
+        "prior_credit": "In the COMMENTS field of A227244, Wu proved the upper bound $a(20n+16)\\le 101$. The cited TrureTuring formalization proves the equality for every natural index $n$.",
+        "revision": "5503fe6e82c1c60d0762b0f1ae7feb972a979d14",
+        "sha256": "a9c1cb698609670a4849470d4cf61adfa09ba799b79d362409c4c8a35b053108"
+      },
+      "state": "preparing",
+      "target_digest": "d29945720a68ffb0f22787b89343ba07f2b145b5e423cced74f49d8f6d4159af"
+    }
+  }
 }
